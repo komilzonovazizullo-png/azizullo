@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Продажа самолётов и запчастей</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f4f8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1, h2 {
+            text-align: center;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .form-box, .card {
+            background: #fff;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        input, select, textarea, button {
+            padding: 8px;
+            width: 100%;
+        }
+
+        textarea {
+            grid-column: span 3;
+        }
+
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+            grid-column: span 3;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+        }
+
+        .vip {
+            border: 2px solid gold;
+        }
+
+        .vip-badge {
+            color: gold;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>✈️ Продажа самолётов и запчастей</h1>
+
+    <div class="form-box">
+        <h2>Добавить объявление</h2>
+
+        <div class="form-grid">
+            <input id="name" placeholder="Название">
+            <select id="category">
+                <option value="Самолёт">Самолёт</option>
+                <option value="Запчасть">Запчасть</option>
+            </select>
+            <select id="type">
+                <option value="Пассажирский">Пассажирский</option>
+                <option value="Грузовой">Грузовой</option>
+                <option value="Военный">Военный</option>
+                <option value="БПЛА">БПЛА</option>
+            </select>
+
+            <input id="price" placeholder="Цена ($)">
+            <input id="manufacturer" placeholder="Производитель">
+            <select id="vip">
+                <option value="false">Обычное</option>
+                <option value="true">VIP</option>
+            </select>
+
+            <textarea id="desc" placeholder="Описание"></textarea>
+
+            <button onclick="addItem()">Добавить</button>
+        </div>
+    </div>
+
+    <div class="cards" id="list"></div>
+</div>
+
+<script>
+function addItem() {
+    const name = document.getElementById("name").value;
+    const category = document.getElementById("category").value;
+    const type = document.getElementById("type").value;
+    const price = document.getElementById("price").value;
+    const manufacturer = document.getElementById("manufacturer").value;
+    const vip = document.getElementById("vip").value === "true";
+    const desc = document.getElementById("desc").value;
+
+    if (!name || !price) {
+        alert("Заполните название и цену!");
+        return;
+    }
+
+    const card = document.createElement("div");
+    card.className = "card" + (vip ? " vip" : "");
+
+    card.innerHTML = `
+        <h3>${name} ${vip ? '<span class="vip-badge">VIP</span>' : ''}</h3>
+        <p><b>Категория:</b> ${category}</p>
+        <p><b>Тип:</b> ${type}</p>
+        <p><b>Производитель:</b> ${manufacturer}</p>
+        <p><b>Цена:</b> ${price} $</p>
+        <p>${desc}</p>
+    `;
+
+    document.getElementById("list").appendChild(card);
+
+    document.querySelectorAll("input, textarea").forEach(e => e.value = "");
+}
+</script>
+
+</body>
+</html>
